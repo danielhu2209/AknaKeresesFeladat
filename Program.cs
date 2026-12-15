@@ -47,10 +47,24 @@ namespace Aknakeresesfeladat
             Console.WriteLine("A pálya elkészült, az aknák a helyükön vannak.");
 
             int semlegesitettAknak = 0;
+            int lovesekSzama = 0;
+            string eredmeny = "";
             bool jatekVege = false;
 
             while (!jatekVege)
             {
+                double hatekonysag = 0;
+                if (lovesekSzama > 0)
+                {
+                    hatekonysag = 100.0 * semlegesitettAknak / lovesekSzama;
+                }
+
+                Console.Clear();
+                Console.WriteLine("AKNA SEMLEGESÍTÉS");
+                Console.WriteLine($"Lövések: {lovesekSzama} | Megmaradt aknák: {aknakSzama - semlegesitettAknak} | Hatékonyság: {Math.Round(hatekonysag)}%");
+                Console.WriteLine();
+                Console.Write(eredmeny);
+
                 int lovesX = 0;
                 int lovesY = 0;
 
@@ -132,27 +146,33 @@ namespace Aknakeresesfeladat
                 {
                     int x = lovesX - 1;
                     int y = lovesY - 1;
+                    lovesekSzama++;
+                    eredmeny = $"Lövés oszlopa: {lovesX}\nLövés sora: {lovesY}\n";
 
                     if (terkep[y, x] == 1)
                     {
                         terkep[y, x] = 2;
                         semlegesitettAknak++;
-                        Console.WriteLine("Találat! Az akna semlegesitve");
 
                         if (semlegesitettAknak == aknakSzama)
                         {
-                            Console.WriteLine("Gratulálok, győztél! Minden aknát semlegesítettél");
+                            Console.WriteLine("Találat! Az akna semlegesitve");
+                            Console.WriteLine("Gratulálok, győztél! Minden aknát semlegesitettél");
                             jatekVege = true;
+                        }
+                        else
+                        {
+                            eredmeny += "Találat! Az akna semlegesitve\n";
                         }
                     }
                     else if (terkep[y, x] == 2)
                     {
-                        Console.WriteLine("Ezt az aknát már eltalalta!");
+                        eredmeny += "Ezt az aknát már eltalalta!\n";
                     }
                     else
                     {
                         terkep[y, x] = 3;
-                        Console.WriteLine("Üres mező");
+                        eredmeny += "Üres mező\n";
 
                         int[] iranyY = new int[] { -1, -1, 0, 1, 1, 1, 0, -1 };
                         int[] iranyX = new int[] { 0, 1, 1, 1, 0, -1, -1, -1 };
@@ -168,7 +188,7 @@ namespace Aknakeresesfeladat
                             {
                                 if (terkep[celY, celX] == 1)
                                 {
-                                    Console.WriteLine($"Akna {iranyNevek[i]}.");
+                                    eredmeny += $"Akna {iranyNevek[i]}.\n";
                                     eszleltAknak++;
                                 }
                             }
@@ -176,7 +196,7 @@ namespace Aknakeresesfeladat
 
                         if (eszleltAknak == 0)
                         {
-                            Console.WriteLine("A vizsgált mezőkön nincs akna");
+                            eredmeny += "A vizsgált mezőkön nincs akna\n";
                         }
                     }
                 }
